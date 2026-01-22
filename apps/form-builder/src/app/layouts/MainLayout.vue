@@ -1,6 +1,5 @@
 <template>
   <div class="min-h-screen flex flex-col">
-    <!-- Header -->
     <header class="bg-slate-800 text-white px-6 py-4">
       <nav class="flex gap-4">
         <RouterLink to="/builder" class="hover:underline">
@@ -12,7 +11,6 @@
       </nav>
     </header>
 
-    <!-- Page content -->
     <main class="flex-1 p-6 bg-slate-50">
       <RouterView />
     </main>
