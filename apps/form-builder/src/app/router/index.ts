@@ -4,6 +4,8 @@ import MainLayout from '../layouts/MainLayout.vue'
 import FormBuilderPage from '../pages/FormBuilderPage.vue'
 import FormRendererPage from '../pages/FormRendererPage.vue'
 import DashboardPage from '../pages/DashboardPage.vue'
+import TestFirebasePage from '../pages/TestFirebase.vue'
+import AdminLoginPage from '../pages/AdminLogin.vue'
 
 const routes = [
   {
@@ -25,6 +27,14 @@ const routes = [
       {
         path: 'dashboard',
         component: DashboardPage,
+      },
+      {
+        path: 'test',
+        component: TestFirebasePage,
+      },
+      {
+        path: 'login',
+        component: AdminLoginPage,
       },
     ],
   },

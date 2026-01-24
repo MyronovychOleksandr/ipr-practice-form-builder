@@ -24,5 +24,10 @@
     "src/**/*.jsx",
     "src/**/*.ts",
     "src/**/*.vue"
+  ],
+  "references": [
+    {
+      "path": "../../libs/firebase/tsconfig.lib.json"
+    }
   ]
 }
