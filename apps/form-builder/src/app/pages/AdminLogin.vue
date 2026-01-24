@@ -35,34 +35,30 @@
 
         <p v-if="error" class="text-red-500 text-sm mt-2">{{ error }}</p>
       </form>
-
-      <p v-if="user" class="mt-4 text-green-600 text-center">
-        Вітаємо, {{ user.email }}!
-      </p>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, inject } from 'vue';
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import {ref, inject} from 'vue';
+import {useAuth} from '@ipr-practice/stores';
+import {useRouter} from 'vue-router'
 
-const auth = inject('auth'); // Firebase Auth
+const authStore = useAuth();
+const router = useRouter()
+
+const auth = inject('auth');
 
 const email = ref('');
 const password = ref('');
 const error = ref('');
-const user = ref(null);
 
 async function login() {
   error.value = '';
 
   try {
-    const res = await signInWithEmailAndPassword(auth, email.value, password.value);
-    console.log('vv res ', res)
-    user.value = res.user;
-    alert(`Успішний вхід! Користувач: ${user.value.email}`);
-    // Тут можна додавати redirect на адмін-панель
+    await authStore.registerUser(auth, email.value, password.value);
+    router.push('/dashboard')
   } catch (err) {
     console.error(err);
     error.value = err.message;

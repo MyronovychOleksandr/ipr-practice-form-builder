@@ -27,6 +27,9 @@
   ],
   "references": [
     {
+      "path": "../../libs/stores/tsconfig.lib.json"
+    },
+    {
       "path": "../../libs/firebase/tsconfig.lib.json"
     }
   ]

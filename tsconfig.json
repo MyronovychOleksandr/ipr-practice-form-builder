@@ -8,6 +8,9 @@
     },
     {
       "path": "./libs/firebase"
+    },
+    {
+      "path": "./libs/stores"
     }
   ]
 }

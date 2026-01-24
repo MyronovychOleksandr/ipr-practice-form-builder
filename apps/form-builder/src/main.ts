@@ -3,8 +3,12 @@ import { createApp } from 'vue';
 import App from './app/App.vue';
 import { router } from './app/router';
 import { db, auth } from '@ipr-practice/firebase';
+import { createPinia } from 'pinia';
 
 const app = createApp(App);
+
+const pinia = createPinia();
+app.use(pinia);
 
 app.provide('auth', auth);
 app.provide('db', db);
