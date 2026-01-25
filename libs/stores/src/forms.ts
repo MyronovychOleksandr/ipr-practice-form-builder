@@ -1,16 +1,55 @@
-import { defineStore } from 'pinia';
+import { defineStore } from 'pinia'
 
-export const useFormStore = defineStore('forms', {
-  state: () => ({
-    forms: [] as any[],
-    selectedForm: null as any | null,
-  }),
-  actions: {
-    addForm(form: any) {
-      this.forms.push(form);
+export interface TextQuestion {
+  id: string
+  type: 'text'
+  label: string
+  placeholder: string
+  required: boolean
+}
+
+export interface FormSchema {
+  id: string
+  title: string
+  description: string
+  questions: TextQuestion[]
+}
+
+export const useFormStore = defineStore('form', {
+  state: (): { form: FormSchema } => ({
+    form: {
+      id: `form_${Date.now()}`,
+      title: '',
+      description: '',
+      questions: [],
     },
-    selectForm(formId: string) {
-      this.selectedForm = this.forms.find(f => f.id === formId) || null;
+  }),
+  persist: true,
+  actions: {
+    setTitle(title: string) {
+      this.form.title = title
+    },
+
+    setDescription(description: string) {
+      this.form.description = description
+    },
+
+    addTextQuestion() {
+      this.form.questions.push({
+        id: `q_${Date.now()}`,
+        type: 'text',
+        label: 'Запитання',
+        placeholder: 'Текст запитання з короткими відповідями',
+        required: false,
+      })
+    },
+
+    updateQuestion(
+      id: string,
+      payload: Partial<TextQuestion>
+    ) {
+      const q = this.form.questions.find(q => q.id === id)
+      if (q) Object.assign(q, payload)
     },
   },
-});
+})

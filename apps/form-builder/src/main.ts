@@ -4,10 +4,13 @@ import App from './app/App.vue';
 import { router } from './app/router';
 import { db, auth } from '@ipr-practice/firebase';
 import { createPinia } from 'pinia';
+import piniaPersist from 'pinia-plugin-persistedstate'
 
 const app = createApp(App);
 
 const pinia = createPinia();
+pinia.use(piniaPersist)
+
 app.use(pinia);
 
 app.provide('auth', auth);
