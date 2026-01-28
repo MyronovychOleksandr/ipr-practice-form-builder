@@ -13,11 +13,9 @@ const store = useFormStore()
       class="w-full text-lg font-medium outline-none"
     />
 
-    <input
-      :value="question.placeholder"
-      @input="store.updateQuestion(question.id, { placeholder: $event.target.value })"
-      class="w-full border-b outline-none text-gray-500"
-    />
+    <div class="text-sm text-gray-500">
+      Текст запитання з короткими відповідями
+    </div>
 
     <label class="flex items-center space-x-2 text-sm">
       <input

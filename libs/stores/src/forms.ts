@@ -51,5 +51,12 @@ export const useFormStore = defineStore('form', {
       const q = this.form.questions.find(q => q.id === id)
       if (q) Object.assign(q, payload)
     },
+
+    removeQuestion(id: string) {
+      this.form.questions = this.form.questions.filter(
+        q => q.id !== id
+      )
+    },
+
   },
 })

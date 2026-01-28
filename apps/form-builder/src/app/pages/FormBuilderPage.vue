@@ -2,8 +2,7 @@
 import { ref } from 'vue'
 import draggable from 'vuedraggable'
 import { useFormStore } from '@ipr-practice/stores'
-import FieldRenderer from '../components/FieldRenderer.vue'
-
+import {FieldRenderer} from "@ipr-practice/builder-field-renderer"
 const store = useFormStore()
 
 const activeQuestionId = ref<string | null>(null)
@@ -53,12 +52,14 @@ const addQuestion = () => {
     </draggable>
 
     <!-- ADD QUESTION -->
-    <button
-      @click="addQuestion"
-      class="bg-green-500 text-white px-4 py-2 rounded"
-    >
-      Add question
-    </button>
+    <div class="w-full flex justify-end">
+      <button
+        @click="addQuestion"
+        class="bg-green-500 text-white px-4 py-2 rounded"
+      >
+        Add question
+      </button>
+    </div>
 
     <!-- DEBUG -->
     <pre class="bg-white p-3 rounded text-xs">

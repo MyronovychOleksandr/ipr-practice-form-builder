@@ -1,18 +1,25 @@
 <script setup lang="ts">
-import TextField from './TextField.vue'
+import { TextField } from "@ipr-practice/builder-text-field"
+import { useFormStore } from '@ipr-practice/stores'
 
-defineProps<{
+const props = defineProps<{
   question: any
   isActive: boolean
 }>()
 
 const emit = defineEmits(['activate'])
+const store = useFormStore()
 
 const componentMap: Record<string, any> = {
   text: TextField,
   number: TextField,
 }
+
+const deleteQuestion = () => {
+  store.removeQuestion(props.question.id)
+}
 </script>
+
 
 <template>
   <div
@@ -20,7 +27,7 @@ const componentMap: Record<string, any> = {
     :class="isActive ? 'ring-2 ring-blue-500' : ''"
     @click.stop="emit('activate')"
   >
-    <!-- DRAG HANDLE (завжди) -->
+    <!-- DRAG HANDLE -->
     <div
       class="drag-handle absolute -left-3 top-3 cursor-grab text-gray-400 hover:text-gray-600"
       title="Drag question"
@@ -28,10 +35,10 @@ const componentMap: Record<string, any> = {
       ☰
     </div>
 
-    <!-- HEADER (тільки активне) -->
+    <!-- HEADER (АКТИВНЕ) -->
     <div
       v-if="isActive"
-      class="px-4 py-2 border-b bg-gray-50 flex items-center justify-between"
+      class="px-4 py-2 border-b bg-gray-50 flex items-center justify-between gap-3"
     >
       <select
         v-model="question.type"
@@ -40,6 +47,19 @@ const componentMap: Record<string, any> = {
         <option value="text">Text</option>
         <option value="number">Number</option>
       </select>
+
+      <!-- DELETE ICON -->
+      <button
+        @click.stop="deleteQuestion"
+        class="
+          text-gray-400
+          hover:text-red-500
+          transition
+        "
+        title="Delete question"
+      >
+        🗑
+      </button>
     </div>
 
     <!-- FIELD -->
@@ -49,4 +69,6 @@ const componentMap: Record<string, any> = {
     />
   </div>
 </template>
+
+
 

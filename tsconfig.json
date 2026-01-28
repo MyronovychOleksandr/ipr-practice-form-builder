@@ -11,6 +11,12 @@
     },
     {
       "path": "./libs/stores"
+    },
+    {
+      "path": "./libs/shared/ui/builder-field-renderer"
+    },
+    {
+      "path": "./libs/shared/ui/builder-text-field"
     }
   ]
 }

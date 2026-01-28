@@ -38,6 +38,8 @@
   "workspaces": [
     "apps/*",
     "libs/firebase",
-    "libs/stores"
+    "libs/stores",
+    "libs/shared/ui/builder-field-renderer",
+    "libs/shared/ui/builder-text-field"
   ]
 }
