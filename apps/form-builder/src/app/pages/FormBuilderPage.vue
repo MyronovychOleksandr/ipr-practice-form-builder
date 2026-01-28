@@ -3,6 +3,10 @@ import { ref } from 'vue'
 import draggable from 'vuedraggable'
 import { useFormStore } from '@ipr-practice/stores'
 import {FieldRenderer} from "@ipr-practice/builder-field-renderer"
+
+import { db } from '@ipr-practice/firebase'
+import { doc, setDoc, serverTimestamp } from 'firebase/firestore'
+
 const store = useFormStore()
 
 const activeQuestionId = ref<string | null>(null)
@@ -12,13 +16,26 @@ const addQuestion = () => {
   activeQuestionId.value =
     store.form.questions.at(-1)!.id
 }
+
+const saveForm = async () => {
+  try {
+    const formId = store.form.id
+
+    await setDoc(doc(db, 'forms', formId), {
+      ...store.form,
+      updatedAt: serverTimestamp(),
+    })
+    alert('Form saved ✅')
+  } catch (e) {
+    console.error(e)
+  }
+}
 </script>
 
 
 <template>
   <div class="max-w-3xl mx-auto mt-8 p-6 space-y-6 bg-gray-100">
 
-    <!-- FORM TITLE -->
     <input
       :value="store.form.title"
       @input="store.setTitle($event.target.value)"
@@ -26,7 +43,6 @@ const addQuestion = () => {
       class="w-full text-2xl font-medium outline-none"
     />
 
-    <!-- FORM DESCRIPTION -->
     <textarea
       :value="store.form.description"
       @input="store.setDescription($event.target.value)"
@@ -34,7 +50,6 @@ const addQuestion = () => {
       class="w-full border rounded px-3 py-2"
     />
 
-    <!-- QUESTIONS (DRAGGABLE) -->
     <draggable
       v-model="store.form.questions"
       item-key="id"
@@ -51,17 +66,22 @@ const addQuestion = () => {
       </template>
     </draggable>
 
-    <!-- ADD QUESTION -->
-    <div class="w-full flex justify-end">
+    <div class="w-full flex justify-between">
+      <button
+        @click="saveForm"
+        class="bg-blue-600 text-white px-4 py-2 rounded cursror-pointer"
+      >
+        Save
+      </button>
+
       <button
         @click="addQuestion"
-        class="bg-green-500 text-white px-4 py-2 rounded"
+        class="bg-green-500 text-white px-4 py-2 rounded cursror-pointer"
       >
         Add question
       </button>
     </div>
 
-    <!-- DEBUG -->
     <pre class="bg-white p-3 rounded text-xs">
 {{ store.form }}
     </pre>

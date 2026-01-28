@@ -27,7 +27,6 @@ const deleteQuestion = () => {
     :class="isActive ? 'ring-2 ring-blue-500' : ''"
     @click.stop="emit('activate')"
   >
-    <!-- DRAG HANDLE -->
     <div
       class="drag-handle absolute -left-3 top-3 cursor-grab text-gray-400 hover:text-gray-600"
       title="Drag question"
@@ -35,7 +34,6 @@ const deleteQuestion = () => {
       ☰
     </div>
 
-    <!-- HEADER (АКТИВНЕ) -->
     <div
       v-if="isActive"
       class="px-4 py-2 border-b bg-gray-50 flex items-center justify-between gap-3"
@@ -48,7 +46,6 @@ const deleteQuestion = () => {
         <option value="number">Number</option>
       </select>
 
-      <!-- DELETE ICON -->
       <button
         @click.stop="deleteQuestion"
         class="
@@ -62,7 +59,6 @@ const deleteQuestion = () => {
       </button>
     </div>
 
-    <!-- FIELD -->
     <component
       :is="componentMap[question.type]"
       :question="question"
