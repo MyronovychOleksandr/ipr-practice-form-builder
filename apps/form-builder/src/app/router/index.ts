@@ -1,7 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import MainLayout from '../layouts/MainLayout.vue'
 
-import FormBuilderPage from '../pages/FormBuilderPage.vue'
 import FormRendererPage from '../pages/FormRendererPage.vue'
 import DashboardPage from '../pages/DashboardPage.vue'
 import CreateFormPage from '../pages/CreateForm.vue'
@@ -15,11 +14,7 @@ const routes = [
     children: [
       {
         path: '',
-        redirect: '/builder',
-      },
-      {
-        path: 'builder',
-        component: FormBuilderPage,
+        redirect: '/dashboard',
       },
       {
         path: 'form/:id',

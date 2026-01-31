@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@source "../../../libs/shared";
+
 html {
     -webkit-text-size-adjust: 100%;
     font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,

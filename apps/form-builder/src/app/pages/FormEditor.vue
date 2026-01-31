@@ -70,14 +70,11 @@ onMounted(async () => {
         ghost-class="opacity-50"
       >
         <template #item="{ element: q }">
-          <div>
           <FieldRenderer
             :question="q"
             :is-active="q.id === activeQuestionId"
             @activate="activeQuestionId = q.id"
           />
-          <div class="bg-red-400">lksdjflksajdfklasjlk</div>
-          </div>
         </template>
       </draggable>
 

@@ -2,9 +2,6 @@
   <div class="min-h-screen flex flex-col">
     <header class="bg-slate-800 text-white px-6 py-4">
       <nav class="flex gap-4">
-        <RouterLink to="/builder" class="hover:underline">
-          Form Builder
-        </RouterLink>
         <RouterLink to="/dashboard" class="hover:underline">
           Dashboard
         </RouterLink>
