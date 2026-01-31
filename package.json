@@ -40,6 +40,7 @@
     "libs/firebase",
     "libs/stores",
     "libs/shared/ui/builder-field-renderer",
-    "libs/shared/ui/builder-text-field"
+    "libs/shared/ui/builder-text-field",
+    "libs/shared/ui/builder-form-editor"
   ]
 }

@@ -17,6 +17,9 @@
     },
     {
       "path": "./libs/shared/ui/builder-text-field"
+    },
+    {
+      "path": "./libs/shared/ui/builder-form-editor"
     }
   ]
 }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import FormEditor from './FormEditor.vue'
 import { useRoute } from 'vue-router'
+import {FormEditor} from "@ipr-practice/builder-form-editor"
 
 const route = useRoute()
 const formId = route.params.id as string
