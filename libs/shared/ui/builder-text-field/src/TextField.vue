@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useFormStore } from '@ipr-practice/stores'
 
-const props = defineProps<{ question: any }>()
+defineProps<{ question: any }>()
 const store = useFormStore()
 </script>
 
@@ -14,7 +14,7 @@ const store = useFormStore()
     />
 
     <div class="text-sm text-gray-500">
-      Текст запитання з короткими відповідями
+      Text question with short answers
     </div>
 
     <label class="flex items-center space-x-2 text-sm">
@@ -23,7 +23,7 @@ const store = useFormStore()
         :checked="question.required"
         @change="store.updateQuestion(question.id, { required: $event.target.checked })"
       />
-      <span>Обовʼязкове</span>
+      <span>Required</span>
     </label>
   </div>
 </template>

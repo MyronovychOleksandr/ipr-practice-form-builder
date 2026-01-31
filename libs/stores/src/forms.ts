@@ -1,4 +1,6 @@
 import { defineStore } from 'pinia'
+import { doc, getDoc } from 'firebase/firestore'
+import { db } from '@ipr-practice/firebase'
 
 export interface TextQuestion {
   id: string
@@ -38,8 +40,8 @@ export const useFormStore = defineStore('form', {
       this.form.questions.push({
         id: `q_${Date.now()}`,
         type: 'text',
-        label: 'Запитання',
-        placeholder: 'Текст запитання з короткими відповідями',
+        label: 'Question',
+        placeholder: 'Question with short answer',
         required: false,
       })
     },
@@ -58,5 +60,30 @@ export const useFormStore = defineStore('form', {
       )
     },
 
+    resetForm() {
+      this.form = {
+        id: `form_${Date.now()}`,
+        title: '',
+        description: '',
+        questions: [],
+      }
+    },
+
+    async loadForm(formId: string) {
+      const docRef = doc(db, 'forms', formId)
+      const docSnap = await getDoc(docRef)
+
+      if (docSnap.exists()) {
+        const data = docSnap.data() as Omit<FormSchema, 'id'>
+        this.form = {
+          id: formId,
+          title: data.title,
+          description: data.description,
+          questions: data.questions || [],
+        }
+      } else {
+        console.warn('Form not found:', formId)
+      }
+    }
   },
 })

@@ -18,5 +18,10 @@
     "src/**/*.tsx",
     "src/**/*.vue"
   ],
-  "exclude": []
+  "exclude": [],
+  "references": [
+    {
+      "path": "../firebase/tsconfig.lib.json"
+    }
+  ]
 }
