@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import draggable from 'vuedraggable'
-import { useFormStore } from '@ipr-practice/stores'
+import { useFormStore, QuestionType } from '@ipr-practice/stores'
 import { FieldRenderer } from '@ipr-practice/builder-field-renderer'
 import { db } from '@ipr-practice/firebase'
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore'
@@ -18,7 +18,7 @@ const activeQuestionId = ref<string | null>(null)
 const loading = ref(true)
 
 const addQuestion = () => {
-  store.addTextQuestion()
+  store.addQuestion('text')
   activeQuestionId.value = store.form.questions.at(-1)!.id
 }
 

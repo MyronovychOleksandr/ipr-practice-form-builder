@@ -2,19 +2,38 @@ import { defineStore } from 'pinia'
 import { doc, getDoc } from 'firebase/firestore'
 import { db } from '@ipr-practice/firebase'
 
-export interface TextQuestion {
+export type QuestionType =
+  | 'text'
+  | 'number'
+  | 'email'
+  | 'select'
+  | 'checkbox'
+  | 'radio'
+
+export interface BaseQuestion {
   id: string
-  type: 'text'
+  type: QuestionType
   label: string
-  placeholder: string
   required: boolean
 }
+
+export interface TextQuestion extends BaseQuestion {
+  type: 'text' | 'number' | 'email'
+  placeholder: string
+}
+
+export interface OptionsQuestion extends BaseQuestion {
+  type: 'select' | 'checkbox' | 'radio'
+  options: string[]
+}
+
+export type Question = TextQuestion | OptionsQuestion
 
 export interface FormSchema {
   id: string
   title: string
   description: string
-  questions: TextQuestion[]
+  questions: Question[]
 }
 
 export const useFormStore = defineStore('form', {
@@ -36,15 +55,53 @@ export const useFormStore = defineStore('form', {
       this.form.description = description
     },
 
-    addTextQuestion() {
-      this.form.questions.push({
+    addQuestion(type: QuestionType = 'text') {
+      const base = {
         id: `q_${Date.now()}`,
-        type: 'text',
+        type,
         label: 'Question',
-        placeholder: 'Question with short answer',
         required: false,
-      })
+      }
+
+      if (['text', 'number', 'email'].includes(type)) {
+        this.form.questions.push({
+          ...base,
+          placeholder: 'Your answer',
+        } as TextQuestion)
+      } else {
+        this.form.questions.push({
+          ...base,
+          options: ['Option 1'],
+        } as OptionsQuestion)
+      }
     },
+
+    changeQuestionType(id: string, type: QuestionType) {
+      const index = this.form.questions.findIndex(q => q.id === id)
+      if (index === -1) return
+
+      const old = this.form.questions[index]
+
+      const base = {
+        id: old.id,
+        label: old.label,
+        required: old.required,
+        type,
+      }
+
+      if (['text', 'number', 'email'].includes(type)) {
+        this.form.questions[index] = {
+          ...base,
+          placeholder: 'Your answer',
+        }
+      } else {
+        this.form.questions[index] = {
+          ...base,
+          options: ['Option 1'],
+        }
+      }
+    },
+
 
     updateQuestion(
       id: string,

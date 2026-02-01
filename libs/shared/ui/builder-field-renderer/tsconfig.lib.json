@@ -24,6 +24,9 @@
       "path": "../../../stores/tsconfig.lib.json"
     },
     {
+      "path": "../builder-options-field/tsconfig.lib.json"
+    },
+    {
       "path": "../builder-text-field/tsconfig.lib.json"
     }
   ]

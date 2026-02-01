@@ -40,6 +40,64 @@
             class="w-full border rounded px-3 py-2"
             :required="q.required"
           />
+
+          <input
+            v-if="q.type === 'email'"
+            v-model="answers[q.id]"
+            type="email"
+            class="w-full border rounded px-3 py-2"
+            :required="q.required"
+            placeholder="email@example.com"
+          />
+
+          <select
+            v-if="q.type === 'select'"
+            v-model="answers[q.id]"
+            class="w-full border rounded px-3 py-2"
+            :required="q.required"
+          >
+            <option disabled value="">Select an option</option>
+            <option
+              v-for="(opt, i) in q.options"
+              :key="i"
+              :value="opt"
+            >
+              {{ opt }}
+            </option>
+          </select>
+
+          <div v-if="q.type === 'radio'" class="space-y-2">
+            <label
+              v-for="(opt, i) in q.options"
+              :key="i"
+              class="flex items-center gap-2"
+            >
+              <input
+                type="radio"
+                :name="q.id"
+                :value="opt"
+                v-model="answers[q.id]"
+                :required="q.required"
+              />
+              <span>{{ opt }}</span>
+            </label>
+          </div>
+
+          <div v-if="q.type === 'checkbox'" class="space-y-2">
+            <label
+              v-for="(opt, i) in q.options"
+              :key="i"
+              class="flex items-center gap-2"
+            >
+              <input
+                type="checkbox"
+                :value="opt"
+                v-model="answers[q.id]"
+              />
+              <span>{{ opt }}</span>
+            </label>
+          </div>
+
         </div>
 
         <button
@@ -78,7 +136,13 @@ onMounted(async () => {
   form.value = snap.data()
 
   for (const q of form.value.questions) {
-    answers.value[q.id] = null
+    for (const q of form.value.questions) {
+      if (q.type === 'checkbox') {
+        answers.value[q.id] = []
+      } else {
+        answers.value[q.id] = ''
+      }
+    }
   }
 
   loading.value = false

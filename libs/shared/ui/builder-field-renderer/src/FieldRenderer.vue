@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { TextField } from "@ipr-practice/builder-text-field"
-import { useFormStore } from '@ipr-practice/stores'
+import { OptionsField } from '@ipr-practice/builder-options-field'
+import { useFormStore, QuestionType } from '@ipr-practice/stores'
 
 const props = defineProps<{
   question: any
@@ -13,11 +14,21 @@ const store = useFormStore()
 const componentMap: Record<string, any> = {
   text: TextField,
   number: TextField,
+  email: TextField,
+  select: OptionsField,
+  checkbox: OptionsField,
+  radio: OptionsField,
 }
 
 const deleteQuestion = () => {
   store.removeQuestion(props.question.id)
 }
+
+const onTypeChange = (e: Event) => {
+  const type = (e.target as HTMLSelectElement).value as QuestionType
+  store.changeQuestionType(props.question.id, type)
+}
+
 </script>
 
 
@@ -39,11 +50,16 @@ const deleteQuestion = () => {
       class="px-4 py-2 border-b bg-gray-50 flex items-center justify-between gap-3"
     >
       <select
-        v-model="question.type"
+        :value="question.type"
+        @change="onTypeChange"
         class="border rounded px-3 py-1 text-sm"
       >
         <option value="text">Text</option>
         <option value="number">Number</option>
+        <option value="email">Email</option>
+        <option value="select">Select</option>
+        <option value="checkbox">Checkbox</option>
+        <option value="radio">Radio</option>
       </select>
 
       <button

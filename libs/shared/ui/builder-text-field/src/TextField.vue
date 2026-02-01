@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { useFormStore } from '@ipr-practice/stores'
-
 defineProps<{ question: any }>()
 const store = useFormStore()
 </script>
@@ -13,9 +12,12 @@ const store = useFormStore()
       class="w-full text-lg font-medium outline-none"
     />
 
-    <div class="text-sm text-gray-500">
-      Text question with short answers
-    </div>
+    <input
+      :type="question.type"
+      :placeholder="question.placeholder"
+      disabled
+      class="w-full border rounded px-3 py-2 bg-gray-50"
+    />
 
     <label class="flex items-center space-x-2 text-sm">
       <input
