@@ -34,6 +34,7 @@ export interface FormSchema {
   title: string
   description: string
   questions: Question[]
+  published: boolean
 }
 
 export const useFormStore = defineStore('form', {
@@ -43,6 +44,7 @@ export const useFormStore = defineStore('form', {
       title: '',
       description: '',
       questions: [],
+      published: false
     },
   }),
   persist: true,
@@ -123,7 +125,12 @@ export const useFormStore = defineStore('form', {
         title: '',
         description: '',
         questions: [],
+        published: false
       }
+    },
+
+    publishForm() {
+      this.form.published = true
     },
 
     async loadForm(formId: string) {
@@ -137,6 +144,7 @@ export const useFormStore = defineStore('form', {
           title: data.title,
           description: data.description,
           questions: data.questions || [],
+          published: data.published || false,
         }
       } else {
         console.warn('Form not found:', formId)

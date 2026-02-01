@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import draggable from 'vuedraggable'
-import { useFormStore, QuestionType } from '@ipr-practice/stores'
+import { useFormStore } from '@ipr-practice/stores'
 import { FieldRenderer } from '@ipr-practice/builder-field-renderer'
 import { db } from '@ipr-practice/firebase'
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore'
 import { onMounted } from 'vue'
+import addIcon from "./assets/add-button.svg?url"
 
 interface Props {
   formId?: string
@@ -16,24 +17,46 @@ const props = defineProps<Props>()
 const store = useFormStore()
 const activeQuestionId = ref<string | null>(null)
 const loading = ref(true)
+const isSaving = ref(false)
+const copied = ref(false)
 
 const addQuestion = () => {
   store.addQuestion('text')
   activeQuestionId.value = store.form.questions.at(-1)!.id
 }
 
-const saveForm = async () => {
-  try {
-    const formId = store.form.id
+const saveForm = async (publish = false) => {
+  if (isSaving.value) return
 
-    await setDoc(doc(db, 'forms', formId), {
+  try {
+    isSaving.value = true
+
+    if (publish) {
+      store.publishForm()
+    }
+
+    await setDoc(doc(db, 'forms', store.form.id), {
       ...store.form,
       updatedAt: serverTimestamp(),
     })
-    alert('Form saved ✅')
+
+    alert(publish ? 'Form published 🚀' : 'Form saved ✅')
   } catch (e) {
     console.error(e)
+  } finally {
+    isSaving.value = false
   }
+}
+
+
+const copyLink = async () => {
+  const link = `http://localhost:4200/form/${store.form.id}`
+  await navigator.clipboard.writeText(link)
+
+  copied.value = true
+  setTimeout(() => {
+    copied.value = false
+  }, 1500)
 }
 
 onMounted(async () => {
@@ -45,7 +68,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="max-w-3xl mx-auto mt-8 p-6 space-y-6 bg-gray-100">
+  <div class="max-w-3xl mx-auto mt-8 p-6 space-y-6 bg-gray-100 rounded-lg shadow-md">
     <div v-if="loading" class="text-gray-500">Loading form...</div>
     <div v-else>
       <input
@@ -65,7 +88,7 @@ onMounted(async () => {
       <draggable
         v-model="store.form.questions"
         item-key="id"
-        class="space-y-4"
+        class="space-y-4 pb-4"
         handle=".drag-handle"
         ghost-class="opacity-50"
       >
@@ -77,20 +100,50 @@ onMounted(async () => {
           />
         </template>
       </draggable>
-
-      <div class="w-full flex justify-between">
+      <div class="w-full flex justify-center mb-6">
+        <img :src="addIcon" alt="add icon" class="w-6 h-6 cursor-pointer" @click="addQuestion">
+      </div>
+      <div class="w-full flex justify-between items-center gap-4">
         <button
-          @click="saveForm"
-          class="bg-blue-600 text-white px-4 py-2 rounded cursor-pointer"
+          @click="saveForm(false)"
+          :disabled="isSaving"
+          class="px-4 py-2 rounded text-white min-w-[110px]"
+          :class="isSaving
+      ? 'bg-blue-300 cursor-not-allowed'
+      : 'bg-blue-600'"
         >
           Save
         </button>
 
         <button
-          @click="addQuestion"
-          class="bg-green-500 text-white px-4 py-2 rounded cursor-pointer"
+          v-if="!store.form.published"
+          @click="saveForm(true)"
+          :disabled="isSaving"
+          class="px-4 py-2 rounded text-white min-w-[110px]"
+          :class="isSaving
+            ? 'bg-green-300 cursor-not-allowed'
+            : 'bg-green-600'"
         >
-          Add question
+          Publish
+        </button>
+
+        <button
+          v-else
+          disabled
+          class="px-4 py-2 rounded bg-gray-400 text-white cursor-not-allowed min-w-[110px]"
+        >
+          Published
+        </button>
+
+        <button
+          @click="copyLink"
+          :disabled="!store.form.published || isSaving"
+          class="px-4 py-2 rounded border min-w-[110px]"
+          :class="store.form.published
+          ? 'border-blue-600 text-blue-600'
+          : 'border-gray-300 text-gray-400 cursor-not-allowed'"
+        >
+          {{ copied ? 'Copied!' : 'Copy link' }}
         </button>
       </div>
     </div>

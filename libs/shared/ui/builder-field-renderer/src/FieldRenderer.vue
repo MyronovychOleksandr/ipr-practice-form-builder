@@ -2,6 +2,7 @@
 import { TextField } from "@ipr-practice/builder-text-field"
 import { OptionsField } from '@ipr-practice/builder-options-field'
 import { useFormStore, QuestionType } from '@ipr-practice/stores'
+import dragIcon from "./assets/drag-icon.svg?url"
 
 const props = defineProps<{
   question: any
@@ -34,15 +35,15 @@ const onTypeChange = (e: Event) => {
 
 <template>
   <div
-    class="border rounded-lg bg-white relative"
+    class="border rounded-lg bg-white relative pb-4"
     :class="isActive ? 'ring-2 ring-blue-500' : ''"
     @click.stop="emit('activate')"
   >
     <div
-      class="drag-handle absolute -left-3 top-3 cursor-grab text-gray-400 hover:text-gray-600"
+      class="drag-handle absolute -left-5 top-3 cursor-grab text-gray-400 hover:text-gray-600 p-1 bg-white hover:bg-gray-200 border rounded-lg transition"
       title="Drag question"
     >
-      ☰
+      <img :src="dragIcon" alt="Drag icon" class="w-4 h-6">
     </div>
 
     <div

@@ -37,6 +37,14 @@ a {
     color: inherit;
     text-decoration: inherit;
 }
+button, label, input[type="checkbox"], input[type="radio"], select {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
 pre {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     'Liberation Mono', 'Courier New', monospace;
