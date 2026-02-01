@@ -5,12 +5,15 @@
   "scripts": {},
   "private": true,
   "dependencies": {
+    "@vee-validate/rules": "^4.15.1",
     "firebase": "^12.8.0",
     "pinia": "^3.0.4",
     "pinia-plugin-persistedstate": "^4.7.1",
+    "vee-validate": "^4.15.1",
     "vue": "^3.5.13",
     "vue-router": "^4.6.4",
-    "vuedraggable": "^4.1.0"
+    "vuedraggable": "^4.1.0",
+    "yup": "^1.7.1"
   },
   "devDependencies": {
     "@nx/js": "22.4.0",
@@ -42,6 +45,9 @@
     "libs/shared/ui/builder-field-renderer",
     "libs/shared/ui/builder-text-field",
     "libs/shared/ui/builder-form-editor",
-    "libs/shared/ui/builder-options-field"
+    "libs/shared/ui/builder-options-field",
+    "libs/shared/ui/form-field-renderer",
+    "libs/validation",
+    "libs/types"
   ]
 }

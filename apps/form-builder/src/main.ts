@@ -5,6 +5,7 @@ import { router } from './app/router';
 import { db, auth } from '@ipr-practice/firebase';
 import { createPinia } from 'pinia';
 import piniaPersist from 'pinia-plugin-persistedstate'
+import './plugins/vee-validate'
 
 const app = createApp(App);
 

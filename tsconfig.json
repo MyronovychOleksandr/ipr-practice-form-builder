@@ -23,6 +23,15 @@
     },
     {
       "path": "./libs/shared/ui/builder-options-field"
+    },
+    {
+      "path": "./libs/shared/ui/form-field-renderer"
+    },
+    {
+      "path": "./libs/validation"
+    },
+    {
+      "path": "./libs/types"
     }
   ]
 }

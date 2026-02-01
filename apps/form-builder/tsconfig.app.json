@@ -27,6 +27,15 @@
   ],
   "references": [
     {
+      "path": "../../libs/validation/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/shared/ui/form-field-renderer/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/types/tsconfig.lib.json"
+    },
+    {
       "path": "../../libs/shared/ui/builder-form-editor/tsconfig.lib.json"
     },
     {
