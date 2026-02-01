@@ -6,6 +6,7 @@ import DashboardPage from '../pages/DashboardPage.vue'
 import CreateFormPage from '../pages/CreateForm.vue'
 import EditFormPage from '../pages/EditForm.vue'
 import AdminLoginPage from '../pages/AdminLogin.vue'
+import FormSubmissionResultsPage from '../pages/FormSubmissionResultsPage.vue'
 
 const routes = [
   {
@@ -19,6 +20,10 @@ const routes = [
       {
         path: 'form/:id',
         component: FormSubmissionPage,
+      },
+      {
+        path: '/forms/:id/submissions',
+        component: FormSubmissionResultsPage,
       },
       {
         path: 'dashboard',
