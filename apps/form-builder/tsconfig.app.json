@@ -27,9 +27,6 @@
   ],
   "references": [
     {
-      "path": "../../libs/shared/ui/builder-field-renderer/tsconfig.lib.json"
-    },
-    {
       "path": "../../libs/shared/ui/builder-form-editor/tsconfig.lib.json"
     },
     {

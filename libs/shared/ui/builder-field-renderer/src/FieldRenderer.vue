@@ -23,7 +23,7 @@ const deleteQuestion = () => {
 
 <template>
   <div
-    class="border rounded-lg bg-white relative bg-red-400"
+    class="border rounded-lg bg-white relative"
     :class="isActive ? 'ring-2 ring-blue-500' : ''"
     @click.stop="emit('activate')"
   >

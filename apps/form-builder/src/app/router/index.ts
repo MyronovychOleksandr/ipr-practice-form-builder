@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import MainLayout from '../layouts/MainLayout.vue'
 
-import FormRendererPage from '../pages/FormRendererPage.vue'
+import FormSubmissionPage from '../pages/FormSubmissionPage.vue'
 import DashboardPage from '../pages/DashboardPage.vue'
 import CreateFormPage from '../pages/CreateForm.vue'
 import EditFormPage from '../pages/EditForm.vue'
@@ -18,7 +18,7 @@ const routes = [
       },
       {
         path: 'form/:id',
-        component: FormRendererPage,
+        component: FormSubmissionPage,
       },
       {
         path: 'dashboard',
