@@ -3,10 +3,10 @@ import { ref } from 'vue'
 import draggable from 'vuedraggable'
 import { useFormStore } from '@ipr-practice/stores'
 import { FieldRenderer } from '@ipr-practice/builder-field-renderer'
-import { db } from '@ipr-practice/firebase'
-import { doc, setDoc, serverTimestamp } from 'firebase/firestore'
+import { serverTimestamp } from 'firebase/firestore'
 import { onMounted } from 'vue'
 import addIcon from "./assets/add-button.svg?url"
+import { formsRepository } from '@ipr-practice/repositories'
 
 interface Props {
   formId?: string
@@ -35,7 +35,7 @@ const saveForm = async (publish = false) => {
       store.publishForm()
     }
 
-    await setDoc(doc(db, 'forms', store.form.id), {
+    await formsRepository.saveForm({
       ...store.form,
       updatedAt: serverTimestamp(),
     })

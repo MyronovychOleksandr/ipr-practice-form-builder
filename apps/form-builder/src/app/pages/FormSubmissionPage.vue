@@ -40,17 +40,10 @@
 import { ref, onMounted, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { Form } from 'vee-validate'
-import {
-  doc,
-  getDoc,
-  addDoc,
-  collection,
-  serverTimestamp,
-} from 'firebase/firestore'
-import { db } from '@ipr-practice/firebase'
 import { FormQuestion } from '@ipr-practice/types'
 import { FormFieldRenderer } from '@ipr-practice/form-field-renderer'
 import { formYupSchema } from '@ipr-practice/validation'
+import { formsRepository, submissionsRepository } from '@ipr-practice/repositories'
 
 
 const route = useRoute()
@@ -76,24 +69,17 @@ const schema = computed(() => {
 })
 
 onMounted(async () => {
-  const snap = await getDoc(doc(db, 'forms', formId))
-
-  if (!snap.exists()) {
+  const data = await formsRepository.getForm(formId)
+  if (!data) {
     alert('Form not found')
     return
   }
-
-  form.value = snap.data() as any
+  form.value = data
   loading.value = false
 })
 
 const submitForm = async (values: Record<string, any>) => {
-  await addDoc(collection(db, 'submission'), {
-    formId,
-    answers: values,
-    createdAt: serverTimestamp(),
-  })
-
+  await submissionsRepository.submitForm(formId, values)
   alert('Form submitted ✅')
 }
 </script>

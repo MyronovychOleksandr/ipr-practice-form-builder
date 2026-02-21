@@ -33,8 +33,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { db } from '@ipr-practice/firebase'
-import { collection, query, where, getDocs, doc, getDoc, orderBy } from 'firebase/firestore'
+import { formsRepository, submissionsRepository } from '@ipr-practice/repositories'
 
 const route = useRoute()
 const formId = route.params.id as string
@@ -45,22 +44,10 @@ const questionsOrder = ref<any[]>([])
 
 onMounted(async () => {
   try {
-    const formSnap = await getDoc(doc(db, 'forms', formId))
-    if (formSnap.exists()) {
-      const formData = formSnap.data()
-      questionsOrder.value = formData.questions || []
-    }
+    const formData = await formsRepository.getForm(formId)
+    questionsOrder.value = formData?.questions || []
 
-    const submissionsQuery = query(
-      collection(db, 'submission'),
-      where('formId', '==', formId),
-      orderBy('createdAt', 'desc')
-    )
-    const snapshot = await getDocs(submissionsQuery)
-    submissions.value = snapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    }))
+    submissions.value = await submissionsRepository.getFormSubmissions(formId)
   } catch (e) {
     console.error('Error loading submissions:', e)
   } finally {

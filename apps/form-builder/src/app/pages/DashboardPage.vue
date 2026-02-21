@@ -83,10 +83,8 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { collection, getDocs, orderBy, query, where,
-  limit } from 'firebase/firestore'
-import { db } from '@ipr-practice/firebase'
 import { useFormStore } from '@ipr-practice/stores'
+import { formsRepository, submissionsRepository } from '@ipr-practice/repositories'
 import { useRouter } from 'vue-router'
 
 const store = useFormStore()
@@ -105,47 +103,15 @@ interface FormListItem {
 const forms = ref<FormListItem[]>([])
 const loading = ref(true)
 
-const getSubmissionsMeta = async (formId: string) => {
-  const submissionsRef = collection(db, 'submission')
-
-  const countSnap = await getDocs(
-    query(submissionsRef, where('formId', '==', formId))
-  )
-
-  const lastSnap = await getDocs(
-    query(
-      submissionsRef,
-      where('formId', '==', formId),
-      orderBy('createdAt', 'desc'),
-      limit(1)
-    )
-  )
-
-  return {
-    submissionsCount: countSnap.size,
-    lastSubmittedAt: lastSnap.docs[0]?.data()?.createdAt ?? null,
-  }
-}
-
 const loadForms = async () => {
   loading.value = true
 
   try {
-    const q = query(
-      collection(db, 'forms'),
-      orderBy('updatedAt', 'desc')
-    )
-
-    const snapshot = await getDocs(q)
-
-    const formsData = snapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data(),
-    })) as any[]
+    const formsData = await formsRepository.getMyForms()
 
     forms.value = await Promise.all(
       formsData.map(async form => {
-        const meta = await getSubmissionsMeta(form.id)
+        const meta = await submissionsRepository.getFormMeta(form.id)
 
         return {
           id: form.id,

@@ -39,14 +39,12 @@ Use the plugin's generator to create new projects.
 To generate a new application, use:
 
 ```sh
-#npx nx g @nx/vue:app demo  
 nx g @nx/vue:app apps/my-app
 ```
 
 To generate a new library, use:
 
 ```sh
-#npx nx g @nx/vue:lib mylib
 nx g @nx/vue:lib libs/my-lib
 ```
 

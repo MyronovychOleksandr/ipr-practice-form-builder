@@ -16,8 +16,4 @@
 
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
-import {firebase} from "@ipr-practice/firebase";
-
-
-console.log(firebase)
 </script>
