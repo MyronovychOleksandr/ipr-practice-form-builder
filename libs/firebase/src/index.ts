@@ -1,10 +1,10 @@
 export const firebase = 'firebase';
-// libs/firebase/src/index.ts
+
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 
-// Твоя конфігурація з Firebase
+
 const firebaseConfig = {
   apiKey: "AIzaSyAlkBamsVjiMen3fHj8G9TXrcvZDgxI8Xs",
   authDomain: "form-builder-web-27aab.firebaseapp.com",
@@ -15,9 +15,7 @@ const firebaseConfig = {
   measurementId: "G-16LNFKYPEQ"
 };
 
-// Ініціалізація Firebase
 const app = initializeApp(firebaseConfig);
 
-// Експортуємо сервіси
-export const db = getFirestore(app);   // Firestore для збереження даних
-export const auth = getAuth(app);      // Auth для логіну адміна
+export const db = getFirestore(app);
+export const auth = getAuth(app);

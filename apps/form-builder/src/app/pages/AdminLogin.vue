@@ -57,7 +57,7 @@ async function login() {
   error.value = '';
 
   try {
-    await authStore.registerUser(auth, email.value, password.value);
+    await authStore.login(auth, email.value, password.value);
     router.push('/dashboard')
   } catch (err) {
     console.error(err);
