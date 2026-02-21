@@ -27,6 +27,9 @@
   ],
   "references": [
     {
+      "path": "../../libs/firebase/tsconfig.lib.json"
+    },
+    {
       "path": "../../libs/validation/tsconfig.lib.json"
     },
     {
@@ -36,13 +39,13 @@
       "path": "../../libs/types/tsconfig.lib.json"
     },
     {
+      "path": "../../libs/repositories/tsconfig.lib.json"
+    },
+    {
       "path": "../../libs/shared/ui/builder-form-editor/tsconfig.lib.json"
     },
     {
       "path": "../../libs/stores/tsconfig.lib.json"
-    },
-    {
-      "path": "../../libs/firebase/tsconfig.lib.json"
     }
   ]
 }

@@ -40,14 +40,12 @@
 </template>
 
 <script setup>
-import {ref, inject} from 'vue';
+import {ref} from 'vue';
 import {useAuth} from '@ipr-practice/stores';
 import {useRouter} from 'vue-router'
 
 const authStore = useAuth();
 const router = useRouter()
-
-const auth = inject('auth');
 
 const email = ref('');
 const password = ref('');
@@ -57,7 +55,7 @@ async function login() {
   error.value = '';
 
   try {
-    await authStore.login(auth, email.value, password.value);
+    await authStore.login(email.value, password.value);
     router.push('/dashboard')
   } catch (err) {
     console.error(err);

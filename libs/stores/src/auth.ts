@@ -1,9 +1,9 @@
 import { defineStore } from 'pinia'
-import { signInWithEmailAndPassword, onAuthStateChanged } from 'firebase/auth'
+import { authRepository } from '@ipr-practice/repositories'
 
 export const useAuth = defineStore('auth', {
   state: () => ({
-    user: null,
+    user: null as null | any,
     initialized: false,
   }),
 
@@ -12,23 +12,22 @@ export const useAuth = defineStore('auth', {
   },
 
   actions: {
-    async login(auth, email, password) {
-      const res = await signInWithEmailAndPassword(auth, email, password)
-      this.user = res.user
+    async login(email: string, password: string) {
+      this.user = await authRepository.login(email, password)
     },
 
-    logout() {
+    async logout() {
+      await authRepository.logout()
       this.user = null
     },
 
     async getToken() {
-      if (!this.user) return null
-      return await this.user.getIdToken()
+      return await authRepository.getToken(this.user)
     },
 
-    init(auth) {
+    init() {
       return new Promise((resolve) => {
-        onAuthStateChanged(auth, (user) => {
+        authRepository.onAuthStateChanged((user) => {
           this.user = user || null
           this.initialized = true
           resolve()

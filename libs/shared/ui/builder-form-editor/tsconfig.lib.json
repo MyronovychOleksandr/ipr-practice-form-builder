@@ -21,7 +21,7 @@
   "exclude": [],
   "references": [
     {
-      "path": "../../../firebase/tsconfig.lib.json"
+      "path": "../../../repositories/tsconfig.lib.json"
     },
     {
       "path": "../builder-field-renderer/tsconfig.lib.json"

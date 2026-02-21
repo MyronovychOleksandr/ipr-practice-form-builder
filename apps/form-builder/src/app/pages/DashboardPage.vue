@@ -32,12 +32,19 @@
           />
 
           <span
-            class="absolute top-2 right-2 text-xs px-2 py-1 rounded"
+            class="absolute top-2 left-2 text-xs px-2 py-1 rounded"
             :class="form.published
               ? 'bg-green-100 text-green-700'
               : 'bg-gray-200 text-gray-600'"
           >
             {{ form.published ? 'Published' : 'Draft' }}
+          </span>
+
+          <span
+            class="absolute top-2 right-2 text-xs px-2 py-1 rounded bg-red-100 text-red-700 cursor-pointer"
+            @click="handleDeleteForm(form.id)"
+          >
+            Delete
           </span>
         </div>
 
@@ -58,7 +65,6 @@
             </div>
           </div>
 
-          <!-- кнопки прижато донизу -->
           <div class="mt-auto flex justify-between gap-1 text-sm">
             <router-link
               :to="`/forms/${form.id}/edit`"
@@ -133,6 +139,21 @@ const loadForms = async () => {
 const createForm = () => {
   store.resetForm()
   router.push('/forms/create')
+}
+
+const handleDeleteForm = async (formId: string) => {
+  const confirmDelete = window.confirm('Are you sure you want to delete this form?')
+  if (!confirmDelete) return
+
+  try {
+    await formsRepository.deleteForm(formId)
+
+    await loadForms()
+    alert('Form deleted ✅')
+  } catch (e) {
+    console.error('Failed to delete form:', e)
+    alert('Failed to delete form ❌')
+  }
 }
 
 onMounted(loadForms)
