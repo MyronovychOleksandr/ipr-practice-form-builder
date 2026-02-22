@@ -38,6 +38,7 @@ const onTypeChange = (e: Event) => {
     class="border rounded-lg bg-white relative pb-4"
     :class="isActive ? 'ring-2 ring-blue-500' : ''"
     @click.stop="emit('activate')"
+    :data-test-id="`question-${question.id}`"
   >
     <div
       class="drag-handle absolute -left-5 top-3 cursor-grab text-gray-400 hover:text-gray-600 p-1 bg-white hover:bg-gray-200 border rounded-lg transition"
@@ -54,6 +55,7 @@ const onTypeChange = (e: Event) => {
         :value="question.type"
         @change="onTypeChange"
         class="border rounded px-3 py-1 text-sm"
+        :data-test-id="`type-select-${question.id}`"
       >
         <option value="text">Text</option>
         <option value="number">Number</option>

@@ -20,6 +20,7 @@ const updateOption = (index: number, value: string) => {
   <div class="p-4 space-y-3">
     <input
       :value="question.label"
+      :data-test-id="`question-label-${question.id}`"
       @input="store.updateQuestion(question.id, { label: $event.target.value })"
       class="w-full text-lg font-medium outline-none"
     />
@@ -33,6 +34,7 @@ const updateOption = (index: number, value: string) => {
         <input disabled :type="question.type === 'select' ? 'radio' : question.type" />
         <input
           :value="opt"
+          :data-test-id="`question-option-${question.id}-${i}`"
           @input="updateOption(i, $event.target.value)"
           class="border rounded px-2 py-1 w-full"
         />

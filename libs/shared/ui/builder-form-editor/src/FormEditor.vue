@@ -40,7 +40,7 @@ const saveForm = async (publish = false) => {
       updatedAt: serverTimestamp(),
     })
 
-    alert(publish ? 'Form published 🚀' : 'Form saved ✅')
+    alert(publish ? 'Form published' : 'Form saved')
   } catch (e) {
     console.error(e)
   } finally {
@@ -74,15 +74,15 @@ onMounted(async () => {
       <input
         :value="store.form.title"
         @input="store.setTitle($event.target.value)"
-        placeholder="Form title"
-        class="w-full text-2xl font-medium outline-none"
+        placeholder="Put your form title"
+        class="w-full border rounded px-3 py-2 text-2xl font-medium outline-none mb-4"
       />
 
       <textarea
         :value="store.form.description"
         @input="store.setDescription($event.target.value)"
-        placeholder="Form description"
-        class="w-full border rounded px-3 py-2"
+        placeholder="Put your form description"
+        class="w-full border rounded px-3 py-2 outline-none"
       />
 
       <draggable
@@ -145,9 +145,16 @@ onMounted(async () => {
         >
           {{ copied ? 'Copied!' : 'Copy link' }}
         </button>
+
+        <router-link
+          :to="`/form/${store.form.id}`"
+          class="block p-2 bg-green-600 text-white rounded-lg hover:underline"
+        >
+         Go to form
+        </router-link>
       </div>
     </div>
 
-    <pre class="bg-white p-3 rounded text-xs">{{ store.form }}</pre>
+<!--    <pre class="bg-white p-3 rounded text-xs">{{ store.form }}</pre>-->
   </div>
 </template>
