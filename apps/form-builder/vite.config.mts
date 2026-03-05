@@ -34,16 +34,12 @@ export default defineConfig(() => ({
     vue(),
     tailwindcss(),
     tsconfigPaths({
-      projects: ['../../tsconfig.base.json'], // <- змінено
-      root: '/app', // <- Docker root
+      projects: ['../../tsconfig.base.json'],
+      root: '/app',
       ignoreConfigErrors: true
     })
   ],
   resolve: { alias },
-  // Uncomment this if you are using workers.
-  // worker: {
-  //  plugins: [],
-  // },
   build: {
     outDir: './dist',
     emptyOutDir: true,

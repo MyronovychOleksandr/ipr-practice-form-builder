@@ -53,9 +53,6 @@
             <h2 class="font-medium text-lg truncate">
               {{ form.title || 'Untitled form' }}
             </h2>
-            <p class="text-sm text-gray-500 mt-1 line-clamp-2">
-              {{ form.description || 'No description' }}
-            </p>
 
             <div class="text-gray-500 space-y-1 mt-2">
               <div class="text-sm">Submissions: {{ form.submissionsCount }}</div>

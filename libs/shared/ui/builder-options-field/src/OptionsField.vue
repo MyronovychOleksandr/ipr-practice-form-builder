@@ -19,7 +19,7 @@ const updateOption = (index: number, value: string) => {
 <template>
   <div class="p-4 space-y-3">
     <input
-      :value="question.label"
+      :placeholder="question.label"
       :data-test-id="`question-label-${question.id}`"
       @input="store.updateQuestion(question.id, { label: $event.target.value })"
       class="w-full text-lg font-medium outline-none"

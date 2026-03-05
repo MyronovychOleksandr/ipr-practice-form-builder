@@ -3,7 +3,6 @@ import { createApp } from 'vue';
 import App from './app/App.vue';
 import { router } from './app/router';
 import { db, auth } from '@ipr-practice/firebase';
-// import { db, auth } from '../../../libs/firebase/src/index';
 import { createPinia } from 'pinia';
 import piniaPersist from 'pinia-plugin-persistedstate'
 import './plugins/vee-validate'

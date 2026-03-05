@@ -61,7 +61,7 @@ export const useFormStore = defineStore('form', {
       const base = {
         id: `q_${Date.now()}`,
         type,
-        label: 'Question',
+        label: 'Enter your question',
         required: false,
       }
 

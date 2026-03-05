@@ -147,14 +147,16 @@ onMounted(async () => {
         </button>
 
         <router-link
-          :to="`/form/${store.form.id}`"
-          class="block p-2 bg-green-600 text-white rounded-lg hover:underline"
+          :to="store.form.published && !isSaving ? `/form/${store.form.id}` : null"
+          class="block p-2 rounded-lg"
+          :class="store.form.published && !isSaving
+            ? 'bg-green-600 text-white hover:underline'
+            : 'bg-gray-300 text-gray-500 cursor-not-allowed pointer-events-none'"
         >
          Go to form
         </router-link>
       </div>
     </div>
 
-<!--    <pre class="bg-white p-3 rounded text-xs">{{ store.form }}</pre>-->
   </div>
 </template>

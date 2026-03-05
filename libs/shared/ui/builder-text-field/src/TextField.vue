@@ -7,16 +7,9 @@ const store = useFormStore()
 <template>
   <div class="p-4 space-y-3">
     <input
-      :value="question.label"
       @input="store.updateQuestion(question.id, { label: $event.target.value })"
-      class="w-full text-lg font-medium outline-none"
-    />
-
-    <input
-      :type="question.type"
-      :placeholder="question.placeholder"
-      disabled
-      class="w-full border rounded px-3 py-2 bg-gray-50"
+      class="w-full text-lg font-medium outline-none border-b-1"
+      :placeholder="question.label"
     />
 
     <label class="flex items-center space-x-2 text-sm">
